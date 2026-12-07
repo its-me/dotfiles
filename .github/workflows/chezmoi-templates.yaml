@@ -16,7 +16,7 @@ jobs:
 
       - name: Install chezmoi
         run: |
-          pacman -Sy --noconfirm --needed chezmoi
+          paru -Sy --noconfirm --needed chezmoi
 
       - name: Install mock op (1Password CLI stub)
         run: |

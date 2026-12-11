@@ -720,6 +720,37 @@ tf() {
 }
 
 
+# ansible-playbook
+# expects inventory in ./inventory
+ap() {
+  if [[ $# -eq 0 ]]; then
+    ansible-playbook
+    return
+  fi
+
+  local subcmd=$1
+  shift
+
+  case "$subcmd" in
+    i)
+      if [[ $# -eq 0 ]]; then
+        echo "Usage: ap i <playbook> [args]" >&2
+        return 1
+      fi
+      if [[ ! -d inventory/all || ! -d inventory/infrastructure ]]; then
+        echo "Error: inventory/all and inventory/infrastructure not found in $PWD" >&2
+        return 1
+      fi
+      # later inventory sources take precedence: infrastructure overrides all
+      ansible-playbook -i inventory/all -i inventory/infrastructure "$@"
+      ;;
+    *)
+      ansible-playbook "$subcmd" "$@"
+      ;;
+  esac
+}
+
+
 # aliases help
 a() {
   if [[ $# -eq 0 ]]; then
@@ -740,6 +771,7 @@ a() {
     echo ""
     echo "  shred <files>             securely wipe files and directories"
     echo ""
+    echo "  ap <subcommand>           ansible-playbook"
     echo "  arch <subcommand>         Arch Linux utilities"
     echo "  cz <subcommand>           chezmoi"
     echo "  d <subcommand>            docker"
@@ -794,6 +826,11 @@ a() {
       ;;
     shred)
       echo "shred <files>         securely wipe files and directories (prompts for confirmation)"
+      ;;
+    ap)
+      echo "ap <subcommand>       ansible-playbook"
+      echo "  i <playbook> [args] ansible-playbook -i inventory/all -i inventory/infrastructure <playbook>"
+      echo "                      (infrastructure vars override all; run from the folder containing inventory/)"
       ;;
     arch)
       echo "arch <subcommand>     Arch Linux utilities"

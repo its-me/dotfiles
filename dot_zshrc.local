@@ -568,6 +568,12 @@ g() {
     s)
       git status
       ;;
+    co)
+      git checkout "$@"
+      ;;
+    sm)
+      git submodule "$@"
+      ;;
     *)
       git "$subcmd" "$@"
       ;;
@@ -882,6 +888,8 @@ a() {
       echo "  cp <msg>            git commit -a -m <msg> && push"
       echo "  l                   git log"
       echo "  s                   git status"
+      echo "  co <args>           git checkout <args>"
+      echo "  sm <args>           git submodule <args>"
       ;;
     gb)
       echo "gb <subcommand>       GitHub backup"

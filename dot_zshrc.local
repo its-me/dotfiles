@@ -681,10 +681,10 @@ f() {
 }
 
 
-# terraform
+# opentofu
 tf() {
   if [[ $# -eq 0 ]]; then
-    terraform
+    tofu
     return
   fi
 
@@ -693,34 +693,34 @@ tf() {
 
   case "$subcmd" in
     i)
-      terraform init "$@"
+      tofu init "$@"
       ;;
     v)
-      terraform validate "$@"
+      tofu validate "$@"
       ;;
     p)
-      terraform plan "$@"
+      tofu plan "$@"
       ;;
     a)
-      terraform apply "$@"
+      tofu apply "$@"
       ;;
     d)
-      terraform destroy "$@"
+      tofu destroy "$@"
       ;;
     w)
       local wscmd=$1
       [[ $# -gt 0 ]] && shift
       case "$wscmd" in
-        n) terraform workspace new "$@" ;;
-        l) terraform workspace list "$@" ;;
-        s) terraform workspace select "$@" ;;
-        c) terraform workspace show "$@" ;;
-        d) terraform workspace delete "$@" ;;
-        *) terraform workspace $wscmd "$@" ;;
+        n) tofu workspace new "$@" ;;
+        l) tofu workspace list "$@" ;;
+        s) tofu workspace select "$@" ;;
+        c) tofu workspace show "$@" ;;
+        d) tofu workspace delete "$@" ;;
+        *) tofu workspace $wscmd "$@" ;;
       esac
       ;;
     *)
-      terraform "$subcmd" "$@"
+      tofu "$subcmd" "$@"
       ;;
   esac
 }
@@ -788,7 +788,7 @@ a() {
     echo "  k <subcommand>            kopia"
     echo "  p <subcommand>            paru"
     echo "  rage <subcommand>         rage encryption"
-    echo "  tf <subcommand>           terraform"
+    echo "  tf <subcommand>           opentofu"
     return
   fi
 
@@ -915,17 +915,17 @@ a() {
       echo "  d <key> <file> [out]    decrypt file (key can be a 1Password document name)"
       ;;
     tf)
-      echo "tf <subcommand>       terraform"
-      echo "  i [args]            terraform init [args]"
-      echo "  v [args]            terraform validate [args]"
-      echo "  p [args]            terraform plan [args]"
-      echo "  a [args]            terraform apply [args]"
-      echo "  d [args]            terraform destroy [args]"
-      echo "  w n <name>          terraform workspace new <name>"
-      echo "  w l                 terraform workspace list"
-      echo "  w s <name>          terraform workspace select <name>"
-      echo "  w c                 terraform workspace show (current)"
-      echo "  w d <name>          terraform workspace delete <name>"
+      echo "tf <subcommand>       opentofu"
+      echo "  i [args]            tofu init [args]"
+      echo "  v [args]            tofu validate [args]"
+      echo "  p [args]            tofu plan [args]"
+      echo "  a [args]            tofu apply [args]"
+      echo "  d [args]            tofu destroy [args]"
+      echo "  w n <name>          tofu workspace new <name>"
+      echo "  w l                 tofu workspace list"
+      echo "  w s <name>          tofu workspace select <name>"
+      echo "  w c                 tofu workspace show (current)"
+      echo "  w d <name>          tofu workspace delete <name>"
       ;;
     *)
       echo "Unknown alias: $1" >&2

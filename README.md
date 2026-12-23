@@ -10,13 +10,13 @@ Dotfiles for my desktop environment based on [Arch Linux](https://archlinux.org)
 
 | tool | description |
 | :--- | :--- |
-| [niri](https://github.com/YaLTeR/niri) | Wayland tiling compositor |
+| [niri](https://github.com/niri-wm/niri) | Wayland tiling compositor |
 | [ironbar](https://github.com/JakeStanger/ironbar) | status bar |
 | [swaync](https://github.com/ErikReider/SwayNotificationCenter) | notification daemon |
 | [fuzzel](https://codeberg.org/dnkl/fuzzel) | application launcher |
 | [darkman](https://darkman.whynothugo.nl) | light/dark theme switcher |
 | [swayidle](https://github.com/swaywm/swayidle) | idle management daemon |
-| [swaylock](https://github.com/swaywm/swaylock) | screen locker |
+| [swaylock-effects](https://github.com/jirutka/swaylock-effects) | screen locker |
 | [brightnessctl](https://github.com/Hummer12007/brightnessctl) | display brightness control |
 
 ### terminal
@@ -43,10 +43,10 @@ Dotfiles for my desktop environment based on [Arch Linux](https://archlinux.org)
 | [1Password](https://1password.com) / op | secret management |
 | [rage](https://github.com/str4d/rage) | file encryption (age-compatible) |
 | [paru](https://github.com/Morganamilo/paru) | AUR helper |
-| [reflector](https://xyne.dev/projects/reflector) | pacman mirrorlist optimizer |
+| [reflector-rs](https://github.com/james7132/reflector-rs) | pacman mirrorlist optimizer |
 | [clipcat](https://github.com/xrelkd/clipcat) | clipboard manager |
-| [trashy](https://github.com/Byron/trash-cli) | trash utility (rm replacement) |
-| [shadowsocks-rust](https://github.com/shadowsocks/shadowsocks-rust) | SOCKS5 proxy |
+| [trashy](https://github.com/oberblastmeister/trashy) | trash utility (rm replacement) |
+| [etckeeper](https://etckeeper.branchable.com) | version control for /etc |
 
 ### backup
 
@@ -55,6 +55,7 @@ Dotfiles for my desktop environment based on [Arch Linux](https://archlinux.org)
 | [kopia](https://kopia.io) | backup to B2 cloud storage |
 | [rclone](https://rclone.org) | cloud storage sync |
 | [github-backup](https://github.com/josegonzalez/python-github-backup) | GitHub data backup |
+| [google-takeout](https://github.com/its-me/google-takeout) | Google Takeout archive management |
 
 ### development
 
@@ -65,6 +66,9 @@ Dotfiles for my desktop environment based on [Arch Linux](https://archlinux.org)
 | [docker](https://www.docker.com) | containers |
 | [dive](https://github.com/wagoodman/dive) | Docker image inspector |
 | [flutter](https://flutter.dev) | mobile/cross-platform app framework |
+| [opentofu](https://opentofu.org) | infrastructure as code |
+| [ansible](https://github.com/ansible/ansible) | configuration management |
+| [claude code](https://github.com/anthropics/claude-code) | AI coding agent |
 
 ---
 
